@@ -1,0 +1,46 @@
+.cars-page {
+  display: flex;
+}
+
+.cars-content {
+  margin-left: 250px;
+  padding: 2rem;
+  width: 100%;
+}
+
+.cars-content h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cars-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cars-table th,
+.cars-table td {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.cars-table th {
+  background-color: #3498db;
+  color: white;
+}
+
+.delete-btn {
+  padding: 0.5rem 1rem;
+  background-color: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}

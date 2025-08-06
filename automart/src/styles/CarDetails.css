@@ -1,0 +1,59 @@
+.car-details-container {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  font-family: "Poppins", sans-serif;
+  gap: 2rem;
+}
+
+.car-image img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 10px;
+}
+
+.car-info {
+  max-width: 600px;
+}
+
+.car-info h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.car-info p {
+  margin: 0.4rem 0;
+  font-size: 1rem;
+}
+
+.contact-seller-btn {
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.contact-seller-btn:hover {
+  background-color: #1e8648;
+}
+
+@media (min-width: 768px) {
+  .car-details-container {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .car-image,
+  .car-info {
+    flex: 1;
+  }
+
+  .car-image {
+    padding-right: 2rem;
+  }
+}
