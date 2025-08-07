@@ -1,11 +1,12 @@
+import React from "react";
 import "./Footer.css";
 
-function Footer() {
+const Footer = () => {
   return (
     <footer className="footer">
-      <p>&copy; {new Date().getFullYear()} AutoMart. All rights reserved.</p>
+      <p>© 2025 AutoMart. All rights reserved.</p>
     </footer>
   );
-}
+};
 
 export default Footer;

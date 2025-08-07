@@ -1,100 +1,106 @@
 import React, { useState } from "react";
-import Navbar from "../components/NavBar";
-import Footer from "../components/Footer";
-import "./SellCar.css";
+import "../styles/SellCar.css";
 
-function SellCar() {
-  const [car, setCar] = useState({
-    title: "",
-    brand: "",
+const SellCar = () => {
+  const [formData, setFormData] = useState({
+    name: "",
     model: "",
     year: "",
     price: "",
-    image: "",
+    description: "",
+    image: null,
   });
 
-  const [message, setMessage] = useState("");
-
   const handleChange = (e) => {
-    setCar({ ...car, [e.target.name]: e.target.value });
+    const { name, value, type, files } = e.target;
+    if (type === "file") {
+      setFormData({ ...formData, image: files[0] });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cars = JSON.parse(localStorage.getItem("cars")) || [];
-    cars.push(car);
-    localStorage.setItem("cars", JSON.stringify(cars));
-    setMessage("Car listed successfully!");
-    setCar({
-      title: "",
-      brand: "",
+    console.log("Selling Car:", formData);
+    alert("Car listing submitted successfully!");
+    // Reset form
+    setFormData({
+      name: "",
       model: "",
       year: "",
       price: "",
-      image: "",
+      description: "",
+      image: null,
     });
   };
 
   return (
-    <>
-      <Navbar />
-      <div className="sellcar-container">
-        <form className="sellcar-form" onSubmit={handleSubmit}>
-          <h2>Sell Your Car</h2>
-          {message && <p className="success">{message}</p>}
-          <input
-            type="text"
-            name="title"
-            placeholder="Car Title"
-            value={car.title}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="text"
-            name="brand"
-            placeholder="Brand"
-            value={car.brand}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="text"
-            name="model"
-            placeholder="Model"
-            value={car.model}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="number"
-            name="year"
-            placeholder="Year"
-            value={car.year}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="number"
-            name="price"
-            placeholder="Price"
-            value={car.price}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="text"
-            name="image"
-            placeholder="Image URL"
-            value={car.image}
-            onChange={handleChange}
-          />
-          <button type="submit">Submit Listing</button>
-        </form>
-      </div>
-      <Footer />
-    </>
+    <div className="sell-car-container">
+      <h2>Sell Your Car</h2>
+      <form className="sell-car-form" onSubmit={handleSubmit}>
+        <label>Car Name</label>
+        <input
+          type="text"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          placeholder="Enter car name"
+          required
+        />
+
+        <label>Model</label>
+        <input
+          type="text"
+          name="model"
+          value={formData.model}
+          onChange={handleChange}
+          placeholder="Enter model"
+          required
+        />
+
+        <label>Year</label>
+        <input
+          type="number"
+          name="year"
+          value={formData.year}
+          onChange={handleChange}
+          placeholder="Enter year"
+          required
+        />
+
+        <label>Price (₹)</label>
+        <input
+          type="number"
+          name="price"
+          value={formData.price}
+          onChange={handleChange}
+          placeholder="Enter price"
+          required
+        />
+
+        <label>Description</label>
+        <textarea
+          name="description"
+          value={formData.description}
+          onChange={handleChange}
+          placeholder="Describe your car"
+          required
+        />
+
+        <label>Car Image</label>
+        <input
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleChange}
+          required
+        />
+
+        <button type="submit">Submit Listing</button>
+      </form>
+    </div>
   );
-}
+};
 
 export default SellCar;

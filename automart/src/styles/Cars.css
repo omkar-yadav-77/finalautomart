@@ -1,22 +1,16 @@
 .cars-page {
-  padding: 3rem 2rem;
-  font-family: "Poppins", sans-serif;
-  background-color: #f9f9f9;
-  min-height: 100vh;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
 }
 
-.cars-header {
+.cars-page h2 {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 30px;
 }
 
-.cars-header h1 {
-  font-size: 2.5rem;
-  color: #222;
-  margin-bottom: 0.5rem;
-}
-
-.cars-header p {
-  font-size: 1.1rem;
-  color: #666;
+.car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
 }

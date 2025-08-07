@@ -1,34 +1,53 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import Home from "./pages/Home";
 import Cars from "./pages/Cars";
-import CarDetails from "./pages/Cardetails";
+import CarDetails from "./pages/CarDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import SellCar from "./pages/SellCar";
-import AdminDashboard from "./pages/admin/DashBoard";
-import Sold from "./pages/admin/Sold";
-import Users from "./pages/admin/Users";
-import AdminCars from "./pages/admin/Cars";
+
+// Components
+import NavBar from "./components/NavBar";
+import Footer from "./components/Footer";
+
+function Layout() {
+  const location = useLocation();
+  const hideNavAndFooter =
+    location.pathname === "/login" || location.pathname === "/register";
+
+  return (
+    <>
+      {!hideNavAndFooter && <NavBar />}
+
+      <Routes>
+        {/* Auth */}
+        <Route path="/" element={<Navigate to="/register" />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+
+        {/* Public */}
+        <Route path="/home" element={<Home />} />
+
+        <Route path="/cars" element={<Cars />} />
+        <Route path="/car/:id" element={<CarDetails />} />
+        <Route path="/sell-car" element={<SellCar />} />
+      </Routes>
+
+      {!hideNavAndFooter && <Footer />}
+    </>
+  );
+}
 
 function App() {
   return (
     <Router>
-      <Routes>
-        {/* Public Pages */}
-        <Route path="/" element={<Home />} />
-        <Route path="/cars" element={<Cars />} />
-        <Route path="/cardetails/:id" element={<CarDetails />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/sell" element={<SellCar />} />
-
-        {/* Admin Pages */}
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/sold" element={<Sold />} />
-        <Route path="/admin/cars" element={<AdminCars />} />
-        <Route path="/admin/users" element={<Users />} />
-      </Routes>
+      <Layout />
     </Router>
   );
 }

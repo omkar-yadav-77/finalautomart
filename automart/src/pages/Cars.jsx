@@ -1,23 +1,39 @@
+// Cars.jsx
 import React from "react";
-import Navbar from "../components/NavBar";
-import Footer from "../components/Footer";
+import "../styles/Cars.css";
 import CarList from "../components/CarList";
-import "./Cars.css";
 
-function Cars() {
+const carData = [
+  {
+    id: "Hyundai Creta",
+    name: "Hyundai Creta",
+    price: "8,00,000",
+    description: "A reliable and fuel-efficient sedan.",
+    image: "/images/car1.jpg",
+  },
+  {
+    id: "maruti-swift",
+    name: "maruti-swift",
+    price: "6,00,000",
+    description: "A compact hatchback perfect for city driving.",
+    image: "/images/car2.jpg",
+  },
+  {
+    id: "Honda City",
+    name: "Honda City",
+    price: "14,00,000",
+    description: "A rugged SUV built for adventure.",
+    image: "/images/car3.jpg",
+  },
+];
+
+const Cars = () => {
   return (
-    <>
-      <Navbar />
-      <div className="cars-page">
-        <div className="cars-header">
-          <h1>Browse All Cars</h1>
-          <p>Find your dream car from our wide selection of vehicles.</p>
-        </div>
-        <CarList />
-      </div>
-      <Footer />
-    </>
+    <div className="cars-page">
+      <h2>Available Cars</h2>
+      <CarList cars={carData} />
+    </div>
   );
-}
+};
 
 export default Cars;

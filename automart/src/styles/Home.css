@@ -1,0 +1,60 @@
+/* Container for the entire home page */
+.home-container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #fdfdfd6a;
+  color: #f4f4f4;
+}
+
+/* Hero Section Styling */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f4f4f4;
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Hero Button Styling */
+.hero-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #c17c22;
+  color: #141414;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #d19411;
+}
+
+/* Generic section styling (if used later) */
+.section {
+  padding: 40px 20px;
+  background-color: #000000;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+    color: #222;
+}

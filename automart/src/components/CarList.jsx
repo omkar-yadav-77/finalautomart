@@ -1,19 +1,16 @@
+// src/components/CarList.jsx
+import React from "react";
 import "./CarList.css";
+import CarCard from "./CarCard";
 
-function CarList({ cars }) {
+const CarList = ({ cars }) => {
   return (
     <div className="car-list">
-      {cars.map((car, index) => (
-        <div className="car-card" key={index}>
-          <img src={car.image} alt={car.name} />
-          <h3>{car.name}</h3>
-          <p>{car.description}</p>
-          <p className="price">₹ {car.price}</p>
-          <button>View Details</button>
-        </div>
+      {cars.map((car) => (
+        <CarCard key={car.id} car={car} />
       ))}
     </div>
   );
-}
+};
 
 export default CarList;
