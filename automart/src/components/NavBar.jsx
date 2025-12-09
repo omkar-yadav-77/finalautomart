@@ -6,11 +6,11 @@ const NavBar = () => {
   return (
     <nav className="navbar">
       <div className="logo">
-        <Link to="/">AutoMart</Link>
+        <Link to="/home">AutoMart</Link>
       </div>
       <ul className="nav-links">
         <li>
-          <Link to="/Home">Home</Link>
+          <Link to="/home">Home</Link>
         </li>
         <li>
           <Link to="/cars">Cars</Link>

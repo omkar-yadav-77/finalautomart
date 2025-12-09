@@ -33,5 +33,25 @@
 }
 
 .register-container button:hover {
-  background-color: #1a252f;
+  background-color: #d7a921;
+}
+.otp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.send-otp-btn {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background-color: #ff9800;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.send-otp-btn:hover {
+  background-color: #e68a00;
 }
